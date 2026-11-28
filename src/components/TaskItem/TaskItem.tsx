@@ -34,7 +34,7 @@ export const TaskItem = ({ task, toggleTask, onDeleteTask }: TaskItemProps) => {
           type='button'
           onClick={() => onDeleteTask(task.id)}
         >
-          <IconTrash stroke={1.5} />
+          <IconTrash size={24} stroke={1.2} />
         </ActionIcon>
       </Group>
     </li>
