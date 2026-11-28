@@ -14,7 +14,7 @@ export const TaskList = ({
   onDeleteTask,
 }: TaskListProps) => {
   return (
-    <Stack component='ul' gap='sm' m={0} p={0} style={{ listStyle: 'none' }}>
+    <Stack component='ul' gap='md' m={0} p={0} style={{ listStyle: 'none' }}>
       {tasks.map((task) => (
         <TaskItem
           key={task.id}

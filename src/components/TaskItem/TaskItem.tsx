@@ -1,6 +1,7 @@
 import type { Task } from '../../types/task';
-import { Checkbox, Group, Stack, Text, ActionIcon } from '@mantine/core';
+import { Checkbox, ActionIcon, Group, Stack } from '@mantine/core';
 import { IconTrash } from '@tabler/icons-react';
+import styles from './TaskItem.module.css';
 
 type TaskItemProps = {
   task: Task;
@@ -11,30 +12,28 @@ type TaskItemProps = {
 export const TaskItem = ({ task, toggleTask, onDeleteTask }: TaskItemProps) => {
   return (
     <li>
-      <Group align='flex-start' wrap='nowrap'>
+      <Group className={styles.item}>
         <Checkbox
           aria-label={task.title}
           checked={task.completed}
           color='cyan'
           onChange={() => toggleTask(task.id)}
         />
-        <Stack gap={4} style={{ flex: 1, minWidth: 0 }}>
-          <Text td={task.completed ? 'line-through' : 'none'}>
+        <Stack className={styles.taskContent}>
+          <span className={task.completed ? styles.completed : undefined}>
             {task.title}
-          </Text>
-          <Text c='dark' fz='xs' style={{ whiteSpace: 'pre-wrap' }}>
-            {task.desc}
-          </Text>
+          </span>
+          <span className={styles.taskDesc}>{task.desc}</span>
         </Stack>
         <ActionIcon
-          mr='md'
+          className={styles.deleteButton}
           variant='subtle'
           color='gray'
-          aria-label='DeleteTask'
+          aria-label='タスクを削除'
           type='button'
           onClick={() => onDeleteTask(task.id)}
         >
-          <IconTrash size={24} stroke={1.2} />
+          <IconTrash size={22} stroke={1.2} />
         </ActionIcon>
       </Group>
     </li>

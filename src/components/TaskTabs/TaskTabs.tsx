@@ -30,25 +30,20 @@ export const TaskTabs = ({
       }}
     >
       <Tabs.List>
-        <Tabs.Tab
-          color='cyan'
-          value='incomplete'
-          style={{ paddingInline: '24px' }}
-        >
+        <Tabs.Tab color='cyan' value='incomplete' fz='md' px={24}>
           未完了
-          <Text span size='xl' fw={700} ml='sm'>
+          <Text span fw={700} ml='sm' fz={22} lh={1}>
             {incompleteCount}
           </Text>
         </Tabs.Tab>
-        <Tabs.Tab value='completed' style={{ paddingInline: '24px' }}>
+        <Tabs.Tab value='completed' fz='md' px={24}>
           完了
-          <Text span size='xl' fw={700} ml='sm'>
+          <Text span fw={700} ml='sm' fz={22} lh={1}>
             {completedCount}
           </Text>
         </Tabs.Tab>
-        <Tabs.Tab value='all' style={{ paddingInline: '24px' }}>
+        <Tabs.Tab value='all' fz='md' px={24}>
           すべて
-          <Text span size='xl' fw={700} ml='sm'></Text>
         </Tabs.Tab>
       </Tabs.List>
     </Tabs>

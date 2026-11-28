@@ -26,11 +26,11 @@ export const TaskForm = ({ onAddTask }: TaskFormProps) => {
 
   return (
     <form onSubmit={handleSubmit}>
-      <Stack mx='auto' gap='4'>
+      <Stack mx='auto' gap={4}>
         <Group wrap='nowrap' align='flex-start'>
           <TextInput
+            flex={1}
             error={error}
-            style={{ flex: 1, minWidth: 0 }}
             aria-label='タスクタイトル'
             placeholder='タスクを追加する'
             value={title}
@@ -40,10 +40,10 @@ export const TaskForm = ({ onAddTask }: TaskFormProps) => {
             <IconPlus stroke={1.5} />
           </ActionIcon>
         </Group>
-        <Group gap='8' align='flex-start'>
+        <Group gap={8} align='flex-start'>
           {<IconTextPlus stroke={1.5} style={{ marginTop: 4 }} />}
           <Textarea
-            style={{ flex: 1, minWidth: 0 }}
+            flex={1}
             aria-label='タスク説明'
             placeholder='タスクの説明'
             autosize
