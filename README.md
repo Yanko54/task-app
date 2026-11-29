@@ -1,75 +1,89 @@
-# React + TypeScript + Vite
+## 起動手順
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+ローカル起動に必要な手順
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+git clone https://github.com/Yanko54/task-app.git
+cd task-app
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+必要な環境
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- Node.js 20.19以上
+- npm
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 使用技術・バージョン
 
+使用した言語・フレームワーク・ライブラリ
+
+- React：19.3.1
+- TypeScript：6.0.3
+- Vite：8.3.8
+- Mantine
+- Tabler Icons
+
+CSS Modules
+
+## ディレクトリ構成・設計意図
+
+どのようにファイル分割・状態設計を考えたか(簡潔に)
+
+#### ディレクトリ構成
+
+```text
+src/
+├── App.tsx
+└── components/
+    ├── TaskForm.tsx
+    ├── TaskItem.tsx
+    ├── TaskList.tsx
+    └── TaskTabs.tsx
 ```
+
+#### ファイル分割
+
+タスクの登録フォーム・リスト表示・タブ切り替えなど、役割ごとにコンポーネントを分割しました。
+タスク追加・削除・絞り込みなどの処理は、App.tsxへ集約しています。
+
+#### 状態設計
+
+**App.tsxで管理**
+
+- タスク一覧（tasks）
+- 選択中のタブ（activeTab）
+
+必要なデータや更新関数をPropsで各コンポーネントへ渡しています。
+
+**TaskFormで管理**
+
+- タスクタイトル（title）
+- タスク説明（desc）
+- エラーメッセージ（error）
+
+フォーム内で完結する状態として管理し、入力内容のチェックやフォームのクリアに利用しています。
+
+## 工夫した点
+
+読みやすさ、バリデーションの設計など
+
+**入力バリデーション**
+
+- タスクタイトルは必須とし、空白のみの登録を防止しました。
+- タスク説明は任意とし、空白のみの登録は防止しつつ、文章がある場合はユーザーが入力した改行や空白は保持する仕様にしました。
+
+**UI/UX**
+
+- 未完了・完了・すべてのタブに件数を設置し、タスクの絞り込みと件数表示を一カ所で行えるようにしました。
+- form要素を使用し、キーボード操作でもタスク登録ができるようにしました。
+- スマートフォンでの表示では全体やタブの余白を調整するレスポンシブを行いました。
+
+## 今後の改善ポイント
+
+時間があれば実装したかった内容
+改善余地があると考えている点
+
+- タスク期限やカテゴリの設定
+- 並び替え・検索・タスク編集機能
+- ホバー時のみ削除ボタンを表示するUI
