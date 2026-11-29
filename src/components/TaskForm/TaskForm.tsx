@@ -18,7 +18,9 @@ export const TaskForm = ({ onAddTask }: TaskFormProps) => {
       return;
     }
 
-    onAddTask(trimmedTitle, desc);
+    const validDesc = desc.trim() ? desc : '';
+
+    onAddTask(trimmedTitle, validDesc);
     setTitle('');
     setDesc('');
     setError('');
