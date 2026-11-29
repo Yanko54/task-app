@@ -1,5 +1,6 @@
 import type { TaskTab } from '../../types/tabs';
-import { Tabs, Text } from '@mantine/core';
+import { Tabs } from '@mantine/core';
+import styles from './TaskTabs.module.css';
 
 type TaskTabsPrps = {
   incompleteCount: number;
@@ -30,22 +31,20 @@ export const TaskTabs = ({
       }}
     >
       <Tabs.List>
-        <Tabs.Tab color='cyan' value='incomplete' fz='md' px={24}>
+        <Tabs.Tab className={styles.tab} value='incomplete'>
           未完了
-          <Text span fw={700} ml='sm' fz={22} lh={1}>
-            {incompleteCount}
-          </Text>
+          <span className={styles.count}>{incompleteCount}</span>
         </Tabs.Tab>
-        <Tabs.Tab value='completed' fz='md' px={24}>
+
+        <Tabs.Tab className={styles.tab} value='completed'>
           完了
-          <Text span fw={700} ml='sm' fz={22} lh={1}>
-            {completedCount}
-          </Text>
+          <span className={styles.count}>{completedCount}</span>
         </Tabs.Tab>
-        <Tabs.Tab value='all' fz='md' px={24}>
+
+        <Tabs.Tab className={styles.tab} value='all'>
           すべて
         </Tabs.Tab>
-      </Tabs.List>
+      </Tabs.List>{' '}
     </Tabs>
   );
 };
