@@ -31,20 +31,30 @@ export const TaskForm = ({ onAddTask }: TaskFormProps) => {
       <Stack mx='auto' gap={4}>
         <Group wrap='nowrap' align='flex-start'>
           <TextInput
+            size='md'
             flex={1}
             error={error}
             aria-label='タスクタイトル'
             placeholder='タスクを追加する'
             value={title}
-            onChange={(e) => setTitle(e.currentTarget.value)}
+            onChange={(e) => {
+              setTitle(e.currentTarget.value);
+              setError('');
+            }}
           />
-          <ActionIcon size={36} color='cyan' aria-label='AddTask' type='submit'>
+          <ActionIcon
+            size='input-md'
+            color='cyan'
+            aria-label='タスクを追加'
+            type='submit'
+          >
             <IconPlus stroke={1.5} />
           </ActionIcon>
         </Group>
         <Group gap={8} align='flex-start'>
-          {<IconTextPlus stroke={1.5} style={{ marginTop: 4 }} />}
+          <IconTextPlus stroke={1.5} style={{ marginTop: 7 }} />
           <Textarea
+            size='md'
             flex={1}
             aria-label='タスク説明'
             placeholder='タスクの説明'

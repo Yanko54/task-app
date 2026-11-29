@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { v4 as uuidv4 } from 'uuid';
 import { TaskTabs } from './components/TaskTabs/TaskTabs';
 import { TaskForm } from './components/TaskForm/TaskForm';
 import { TaskList } from './components/TaskList/TaskList';
@@ -17,7 +18,7 @@ function App() {
   // タスク追加
   const handleAddTask = (title: string, desc: string) => {
     const newTask: Task = {
-      id: crypto.randomUUID(),
+      id: uuidv4(),
       title: title,
       desc: desc,
       completed: false,
@@ -27,19 +28,19 @@ function App() {
 
   // タスク削除
   const handleDeleteTask = (id: string) => {
-    setTasks(tasks.filter((task) => task.id !== id));
+    setTasks((prev) => prev.filter((task) => task.id !== id));
   };
 
   // タスク完了/未完了トグル
   const toggleTask = (id: string) => {
-    setTasks(
-      tasks.map((task) =>
+    setTasks((prev) =>
+      prev.map((task) =>
         task.id === id ? { ...task, completed: !task.completed } : task,
       ),
     );
   };
 
-  // タスク未完了／完了／すべてのタスク絞り込み
+  // タスク絞り込み
   const getActiveTabTasks = (): Task[] => {
     if (activeTab === 'incomplete')
       return tasks.filter((task) => !task.completed);

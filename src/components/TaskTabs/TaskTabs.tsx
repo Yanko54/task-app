@@ -2,7 +2,7 @@ import type { TaskTab } from '../../types/tabs';
 import { Tabs } from '@mantine/core';
 import styles from './TaskTabs.module.css';
 
-type TaskTabsPrps = {
+type TaskTabsProps = {
   incompleteCount: number;
   completedCount: number;
   activeTab: TaskTab;
@@ -14,11 +14,10 @@ export const TaskTabs = ({
   completedCount,
   activeTab,
   setActiveTab,
-}: TaskTabsPrps) => {
+}: TaskTabsProps) => {
   return (
     <Tabs
       classNames={{ tabLabel: styles.tabLabel }}
-      defaultValue='incomplete'
       color='cyan'
       value={activeTab}
       onChange={(value) => {
