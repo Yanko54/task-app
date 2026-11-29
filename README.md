@@ -23,8 +23,7 @@ npm run dev
 - Vite：8.3.8
 - Mantine
 - Tabler Icons
-
-CSS Modules
+- CSS Modules
 
 ## ディレクトリ構成・設計意図
 
