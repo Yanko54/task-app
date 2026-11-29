@@ -12,14 +12,14 @@ type TaskItemProps = {
 export const TaskItem = ({ task, toggleTask, onDeleteTask }: TaskItemProps) => {
   return (
     <li>
-      <Group className={styles.item}>
+      <Group align='flex-start' wrap='nowrap' p={8} className={styles.item}>
         <Checkbox
           aria-label={task.title}
           checked={task.completed}
           color='cyan'
           onChange={() => toggleTask(task.id)}
         />
-        <Stack className={styles.taskContent}>
+        <Stack gap={4} className={styles.taskContent}>
           <span className={task.completed ? styles.completed : undefined}>
             {task.title}
           </span>

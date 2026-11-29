@@ -1,11 +1,26 @@
+.tabLabel {
+  display: flex;
+  align-items: center;
+}
+
 .tab {
   font-size: 16px;
   padding-inline: 24px;
+  min-height: 40px;
 }
 
 .count {
   font-size: 22px;
   font-weight: 700;
-  line-height: 1;
   margin-left: 12px;
+}
+
+@media (max-width: 480px) {
+  .tab {
+    padding-inline: 12px;
+  }
+
+  .count {
+    margin-left: 8px;
+  }
 }

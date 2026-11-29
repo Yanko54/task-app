@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { TaskTabs } from './components/TaskTabs/TaskTabs';
 import { TaskForm } from './components/TaskForm/TaskForm';
 import { TaskList } from './components/TaskList/TaskList';
@@ -8,8 +8,11 @@ import { Container, Stack } from '@mantine/core';
 
 function App() {
   // state
-  const [tasks, setTasks] = useState<Task[]>([]);
   const [activeTab, setActiveTab] = useState<TaskTab>('incomplete');
+  const [tasks, setTasks] = useState<Task[]>(() => {
+    const savedTasks = localStorage.getItem('tasks');
+    return savedTasks ? JSON.parse(savedTasks) : [];
+  });
 
   // タスク追加
   const handleAddTask = (title: string, desc: string) => {
@@ -45,13 +48,18 @@ function App() {
     return tasks;
   };
 
+  // localStorageに保存
+  useEffect(() => {
+    localStorage.setItem('tasks', JSON.stringify(tasks));
+  }, [tasks]);
+
   const activeTabTasks = getActiveTabTasks();
   const incompleteCount = tasks.filter((task) => !task.completed).length;
   const completedCount = tasks.filter((task) => task.completed).length;
 
   return (
     <Container size='md' p={{ base: 'md', sm: 'xl' }}>
-      <Stack maw={600} w='100%' mx='auto'>
+      <Stack maw={600} w='100%' mx='auto' gap='xs'>
         <TaskForm onAddTask={handleAddTask} />
         <TaskTabs
           incompleteCount={incompleteCount}

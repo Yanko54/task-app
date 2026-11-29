@@ -17,6 +17,7 @@ export const TaskTabs = ({
 }: TaskTabsPrps) => {
   return (
     <Tabs
+      classNames={{ tabLabel: styles.tabLabel }}
       defaultValue='incomplete'
       color='cyan'
       value={activeTab}
@@ -35,16 +36,14 @@ export const TaskTabs = ({
           未完了
           <span className={styles.count}>{incompleteCount}</span>
         </Tabs.Tab>
-
         <Tabs.Tab className={styles.tab} value='completed'>
           完了
           <span className={styles.count}>{completedCount}</span>
         </Tabs.Tab>
-
         <Tabs.Tab className={styles.tab} value='all'>
           すべて
         </Tabs.Tab>
-      </Tabs.List>{' '}
+      </Tabs.List>
     </Tabs>
   );
 };

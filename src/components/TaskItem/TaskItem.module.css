@@ -1,10 +1,8 @@
-.item {
-  align-items: flex-start;
-  flex-wrap: nowrap;
+.item:hover {
+  background-color: #f5f5f5;
 }
 
 .taskContent {
-  gap: 4px;
   flex: 1;
   min-width: 0;
 }
